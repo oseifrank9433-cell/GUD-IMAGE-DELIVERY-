@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUD IMAGE DELIVERY SYSTEM</title>
+  <link rel="stylesheet" href="pro.css">
+  <script src="pro.js" defer></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h1 class="logo">GUD IMAGE BUSINESS</h1>
+
+    <div class="sidebar-menus">
+      <a href="#" class="active" id="homeLink">Home</a>
+      <a href="#" id="productsLink">Products</a>
+      <a href="#" id="viewOrders">My Orders</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <h2>GUD Image Delivery System</h2>
+      <div class="right-actions">
+        <button class="menu-toggle"><ion-icon name="menu-outline"></ion-icon></button>
+        <button class="cart-btn" id="cartBtn">
+          <ion-icon name="cart-outline"></ion-icon>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search + Category Tabs -->
+    <div class="product-filters">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <div class="category-tabs">
+        <button class="tab active" data-category="All">All</button>
+        <button class="tab" data-category="Food">Food</button>
+        <button class="tab" data-category="Home">Home</button>
+        <button class="tab" data-category="Cleaning">Cleaning</button>
+        <button class="tab" data-category="Personal Care">Personal Care</button>
+      </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="content-area">
+      <h2 class="section-title">Available Products</h2>
+      <div class="product-grid" id="productList"></div>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="orders-section" id="ordersSection" style="display:none;">
+      <h2 class="section-title">My Past Orders</h2>
+      <div id="ordersList"></div>
+    </section>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" id="closeCart"><ion-icon name="close-outline"></ion-icon></button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">₵0.00</strong></div>
+      <div class="cart-actions">
+        <button class="btn secondary" id="clearCart">Clear Cart</button>
+        <button class="btn primary" id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal"><ion-icon name="close-outline"></ion-icon></button>
+      <h3>Checkout</h3>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-row"><label for="fullName">Full name</label><input id="fullName" required></div>
+        <div class="form-row"><label for="phone">Phone</label><input id="phone" required></div>
+        <div class="form-row"><label for="address">Address</label><textarea id="address" rows="3" required></textarea></div>
+        <div class="form-row align-right"><button class="btn primary" type="submit">Place Order</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-hidden="true"></div>
+
+</body>
+</html>
